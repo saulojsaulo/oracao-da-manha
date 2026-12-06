@@ -55,8 +55,8 @@ export interface Alerta {
 export function avaliar(m: Metricas): Alerta[] {
   return [
     {
-      ok: m.palavras >= 4600 && m.palavras <= 5500,
-      texto: `${m.palavras.toLocaleString("pt-BR")} palavras (alvo 4.800–5.200)`,
+      ok: m.palavras >= 3900 && m.palavras <= 4700,
+      texto: `${m.palavras.toLocaleString("pt-BR")} palavras (alvo 4.100–4.450)`,
     },
     { ok: m.irmaos >= 26 && m.irmaos <= 50, texto: `"Irmãos" ${m.irmaos}× (alvo 30–45)` },
     { ok: m.confirmacoes >= 20 && m.confirmacoes <= 60, texto: `${m.confirmacoes} confirmações (alvo 20–40)` },

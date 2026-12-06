@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "Roteiros diários e teleprompter da Oração da Manhã.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f3f6fa" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1d2340" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
         />
       </head>
       <body>

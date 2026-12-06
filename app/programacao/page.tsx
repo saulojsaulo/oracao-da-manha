@@ -201,7 +201,11 @@ function Programacao() {
     <>
       <div className="cabeca">
         <h1>Programação</h1>
-        <p className="vivo"><span className="ponto" /> {lista.length} {lista.length === 1 ? "roteiro" : "roteiros"}</p>
+        <div className="acoes">
+          <span className="vivo">{lista.length} {lista.length === 1 ? "roteiro" : "roteiros"}</span>
+          <button className="btn" onClick={atualizarMetricas} disabled={!!ocupado}>{ocupado === "metricas" ? "Atualizando…" : "Atualizar métricas"}</button>
+          <button className="btn btn-vermelho" onClick={sincronizarCanal} disabled={!!ocupado}>{ocupado === "canal" ? "Sincronizando…" : "Sincronizar canal com o YouTube"}</button>
+        </div>
       </div>
 
       <div className="kpis">
@@ -230,9 +234,6 @@ function Programacao() {
             </button>
           ))}
         </div>
-        <span className="espaco" />
-        <button className="btn" onClick={atualizarMetricas} disabled={!!ocupado}>{ocupado === "metricas" ? "Atualizando…" : "Atualizar métricas"}</button>
-        <button className="btn btn-vermelho" onClick={sincronizarCanal} disabled={!!ocupado}>{ocupado === "canal" ? "Sincronizando…" : "Sincronizar canal"}</button>
       </div>
 
       {erro && <p className="faixa-erro" role="alert">{erro}</p>}

@@ -259,7 +259,7 @@ function Roteiro() {
           }
           if (step === "revisor") {
             const partes = resposta.split(ROTEIRO_DELIMITER);
-            if (partes.length > 1 && palavras(partes[1]) > 3000) {
+            if (partes.length > 1 && palavras(partes[1]) > 2500) {
               setRelatorio(partes[0].replace(/^RELATÓRIO\s*/i, "").trim());
               acc.current.revisor = partes[1].trim();
             } else {
@@ -365,10 +365,9 @@ function Roteiro() {
 
   const estado = rodando ? "Gerando" : texto ? (salvoId ? "Salvo" : "Pronto") : "Aguardando";
   const minutos = Math.round(m.minutos);
-  const maxPeso = Math.max(...STEPS.map((s) => s.peso));
 
   const linhasQualidade: { rotulo: string; valor: string; ok: boolean }[] = [
-    { rotulo: "Palavras", valor: m.palavras.toLocaleString("pt-BR"), ok: m.palavras >= 4600 && m.palavras <= 5500 },
+    { rotulo: "Palavras", valor: m.palavras.toLocaleString("pt-BR"), ok: m.palavras >= 3900 && m.palavras <= 4700 },
     { rotulo: "“Irmãos”", valor: `${m.irmaos}×`, ok: m.irmaos >= 26 && m.irmaos <= 50 },
     { rotulo: "Confirmações (Amém?, né?)", valor: String(m.confirmacoes), ok: m.confirmacoes >= 20 },
     { rotulo: "Leituras bíblicas", valor: String(m.leituras), ok: m.leituras >= 4 && m.leituras <= 7 },
@@ -378,37 +377,18 @@ function Roteiro() {
     { rotulo: "Marcas de texto escrito", valor: String(m.escrito), ok: m.escrito <= 5 },
   ];
 
+  const seg = (ativo: boolean) => `seg ${ativo ? "ativo" : ""}`;
+
   return (
     <>
-      <div className="cabeca">
+      <header className="cabeca">
         <h1>Roteiro</h1>
-        <p className="vivo">
-          <span className={`ponto ${rodando ? "laranja" : texto ? "" : "cinza"}`} /> {estado}
-        </p>
-      </div>
+        <p className={`estado estado-${rodando ? "gerando" : texto ? "pronto" : "parado"}`}>{estado}</p>
+      </header>
 
-      <div className="filtros">
-        <div className="grupo" role="group" aria-label="Abertura">
-          <button className={`pill ${variante.aberturaTipo === "versiculo" ? "ativo" : ""}`} onClick={() => setVariante({ ...variante, aberturaTipo: "versiculo" })}>Abre com versículo</button>
-          <button className={`pill ${variante.aberturaTipo === "historia" ? "ativo" : ""}`} onClick={() => setVariante({ ...variante, aberturaTipo: "historia" })}>Abre com história</button>
-        </div>
-        <div className="grupo" role="group" aria-label="Testemunho">
-          <button className={`pill ${variante.testemunhoPosicao === "antes_do_cta" ? "ativo" : ""}`} onClick={() => setVariante({ ...variante, testemunhoPosicao: "antes_do_cta" })}>Testemunho antes do convite</button>
-          <button className={`pill ${variante.testemunhoPosicao === "depois_do_cta" ? "ativo" : ""}`} onClick={() => setVariante({ ...variante, testemunhoPosicao: "depois_do_cta" })}>Depois</button>
-        </div>
-        <button className={`pill ${variante.autoridadeEspiritual ? "ativo" : ""}`} onClick={() => setVariante({ ...variante, autoridadeEspiritual: !variante.autoridadeEspiritual })}>Repreensão na oração</button>
-        <button className={`pill ${variante.urgencia ? "ativo" : ""}`} onClick={() => setVariante({ ...variante, urgencia: !variante.urgencia })}>Urgência no apelo</button>
-        <button className="pill" onClick={() => setVariante(sortear())}>Sortear variação</button>
-      </div>
-
-      <div className="grade-topo">
-        <section className="card card-acento">
-          <div className="card-cabeca">
-            <div>
-              <h2>Briefing de hoje</h2>
-              <p className="desc">O que a mensagem vai acolher e ensinar</p>
-            </div>
-          </div>
+      <div className="estudio">
+        <aside className="briefing">
+          <h2>Briefing de hoje</h2>
           <label className="campo">
             <span>Tema</span>
             <input value={tema} onChange={(e) => setTema(e.target.value)} placeholder="Deus está com você também nos vales" />
@@ -420,11 +400,11 @@ function Roteiro() {
           <div className="linha">
             <label className="campo">
               <span>Passagem principal</span>
-              <input value={passagem} onChange={(e) => setPassagem(e.target.value)} placeholder="Opcional, ex.: 1 Reis 20:23-28" />
+              <input value={passagem} onChange={(e) => setPassagem(e.target.value)} placeholder="Opcional" />
             </label>
             <label className="campo curto">
               <span>Data</span>
-              <input value={data} onChange={(e) => setData(e.target.value)} placeholder="dd-mm" />
+              <input value={data} onChange={(e) => setData(e.target.value)} placeholder="dd/mm/aaaa" />
             </label>
           </div>
           <div className="linha">
@@ -437,48 +417,45 @@ function Roteiro() {
                 ))}
               </select>
             </label>
-            <button className="btn" style={{ marginBottom: 14 }} onClick={sortearTestemunho} disabled={!testemunhos.length}>Sortear</button>
+            <button className="btn" onClick={sortearTestemunho} disabled={!testemunhos.length}>Sortear</button>
           </div>
-          {!testemunhos.length && <p className="nota" style={{ marginTop: -6 }}>Cadastre histórias reais em <Link href="/testemunhos">Testemunhos</Link>.</p>}
+          {!testemunhos.length && <p className="nota">Cadastre histórias reais em <Link href="/testemunhos">Testemunhos</Link>.</p>}
 
-          <div className="acoes" style={{ marginTop: 8 }}>
+          <fieldset className="variacao">
+            <legend>Variação deste vídeo</legend>
+            <div className="segmentos" role="group" aria-label="Como abre">
+              <button className={seg(variante.aberturaTipo === "versiculo")} onClick={() => setVariante({ ...variante, aberturaTipo: "versiculo" })}>Abre com versículo</button>
+              <button className={seg(variante.aberturaTipo === "historia")} onClick={() => setVariante({ ...variante, aberturaTipo: "historia" })}>Abre com história</button>
+            </div>
+            <div className="segmentos" role="group" aria-label="Posição do testemunho">
+              <button className={seg(variante.testemunhoPosicao === "antes_do_cta")} onClick={() => setVariante({ ...variante, testemunhoPosicao: "antes_do_cta" })}>Testemunho antes do convite</button>
+              <button className={seg(variante.testemunhoPosicao === "depois_do_cta")} onClick={() => setVariante({ ...variante, testemunhoPosicao: "depois_do_cta" })}>Depois</button>
+            </div>
+            <label className="switch">
+              <input type="checkbox" checked={variante.autoridadeEspiritual} onChange={(e) => setVariante({ ...variante, autoridadeEspiritual: e.target.checked })} />
+              <span className="trilho" /> Repreensão na oração
+            </label>
+            <label className="switch">
+              <input type="checkbox" checked={variante.urgencia} onChange={(e) => setVariante({ ...variante, urgencia: e.target.checked })} />
+              <span className="trilho" /> Urgência no apelo
+            </label>
+            <button className="link" onClick={() => setVariante(sortear())}>Sortear outra variação</button>
+          </fieldset>
+
+          <div className="acoes">
             {rodando ? (
-              <button className="btn btn-escuro" onClick={() => abortRef.current?.abort()}>Parar geração</button>
+              <button className="btn btn-escuro largo" onClick={() => abortRef.current?.abort()}>Parar geração</button>
             ) : (
-              <button className="btn btn-escuro" onClick={iniciar}>Gerar roteiro</button>
+              <button className="btn btn-principal largo" onClick={iniciar}>Gerar roteiro</button>
             )}
-            {podeContinuar && <button className="btn" onClick={() => executar(primeiraPendente)}>Continuar de onde parou</button>}
+            {podeContinuar && <button className="btn largo" onClick={() => executar(primeiraPendente)}>Continuar de onde parou</button>}
           </div>
           {erro && <p className="erro" role="alert">{erro}</p>}
-        </section>
 
-        <div className="coluna">
-          <section className="card">
-            <p className="rotulo">Duração estimada</p>
-            <div className="destaque">
-              <span className="numero">{textoAtual ? minutos : "—"}</span>
-              <p>{textoAtual ? "minutos de fala, a 170 palavras por minuto" : "aparece quando o roteiro começar a ser escrito"}</p>
-            </div>
-            {(rodando || textoAoVivo) ? (
-              <>
-                <div className="mini-barras" aria-hidden>
-                  {STEPS.map((s) => {
-                    const w = s.id === "plano" ? (plano ? s.peso : 0) : s.id === "revisor" ? (status.revisor === "done" ? s.peso : 0) : palavras(secoes[s.id]);
-                    const h = Math.min(100, (w / maxPeso) * 100);
-                    return <div key={s.id} className={status[s.id] === "running" ? "rodando" : w ? "" : "vazio"} style={{ height: `${Math.max(h, 4)}%` }} />;
-                  })}
-                </div>
-                <div className="mini-rotulos"><span>plano</span><span>mensagem</span><span>revisão</span></div>
-              </>
-            ) : texto ? (
-              <p className="nota">{m.palavras.toLocaleString("pt-BR")} palavras · alvo de 28 a 32 minutos</p>
-            ) : null}
-          </section>
-
-          <section className="card">
-            <h2>Qualidade</h2>
-            <p className="desc">Comparado aos roteiros de referência</p>
-            <dl className="linhas" style={{ marginTop: 12, marginBottom: 0 }}>
+          <section className="qualidade" aria-label="Qualidade do roteiro">
+            <h3>Qualidade</h3>
+            <p className="nota">Comparada aos roteiros de referência</p>
+            <dl className="linhas">
               {linhasQualidade.map((l) => (
                 <div key={l.rotulo}>
                   <dt>{l.rotulo}</dt>
@@ -487,103 +464,110 @@ function Roteiro() {
               ))}
             </dl>
           </section>
-        </div>
-      </div>
+        </aside>
 
-      {(pub.titulo || pub.descricao) && !rodando && (
-        <section className="card card-acento acento-roxo" style={{ marginBottom: 18 }}>
-          <div className="card-cabeca">
+        <article className="folha">
+          <div className="folha-topo">
             <div>
-              <h2>Publicação no YouTube</h2>
-              <p className="desc">Título, descrição e palavras-chave prontos para colar no YouTube Studio</p>
+              <h2 className="folha-titulo">{pub.titulo || tema || "Roteiro de hoje"}</h2>
+              <p className="folha-meta">
+                {textoAtual
+                  ? `${minutos} min de fala, ${m.palavras.toLocaleString("pt-BR")} palavras. O alvo é de 24 a 26 minutos.`
+                  : "Leva de 3 a 6 minutos para escrever. O alvo é de 24 a 26 minutos de fala."}
+              </p>
             </div>
-            {salvoId && <Link className="btn" href={`/programacao?abrir=${salvoId}`}>Ver na Programação</Link>}
+            {texto && !rodando && (
+              <div className="acoes">
+                {salvoId && <button className="btn" onClick={salvarEdicao} disabled={!alterado}>{alterado ? "Salvar alterações" : "Salvo"}</button>}
+                <button className="btn" onClick={copiar}>Copiar</button>
+                <button className="btn" onClick={baixar}>Baixar .txt</button>
+                {salvoId && <Link className="btn btn-principal" href={`/teleprompter?id=${salvoId}`}>Gravar no teleprompter</Link>}
+              </div>
+            )}
           </div>
-          <CampoCopiavel rotulo="Título" valor={pub.titulo} onChange={(v) => { setPub({ ...pub, titulo: v }); setAlterado(true); }} />
-          <CampoCopiavel rotulo="Descrição do vídeo" valor={pub.descricao} linhas={9} onChange={(v) => { setPub({ ...pub, descricao: v }); setAlterado(true); }} />
-          <CampoCopiavel
-            rotulo={`Palavras-chave · ${pub.palavras_chave.length}/${LIMITE_PALAVRAS_CHAVE}`}
-            valor={pub.palavras_chave}
-            linhas={3}
-            excedeu={pub.palavras_chave.length > LIMITE_PALAVRAS_CHAVE}
-            onChange={(v) => { setPub({ ...pub, palavras_chave: v }); setAlterado(true); }}
-          />
-          {salvoId && alterado && <button className="btn btn-escuro" onClick={salvarEdicao}>Salvar alterações</button>}
-        </section>
-      )}
 
-      <section className="card card-acento acento-azul">
-        <div className="card-cabeca">
-          <div>
-            <h2>{pub.titulo || "Roteiro completo"}</h2>
-            <p className="desc">{texto && !rodando ? "Você pode editar o texto direto aqui" : "8 etapas: plano, abertura, mensagem em duas partes, oração, apelo, revisão, título e descrição"}</p>
-          </div>
-          {texto && !rodando && (
-            <div className="acoes">
-              {salvoId && <button className="btn" onClick={salvarEdicao} disabled={!alterado}>{alterado ? "Salvar alterações" : "Salvo"}</button>}
-              <button className="btn" onClick={copiar}>Copiar</button>
-              <button className="btn" onClick={baixar}>Baixar .txt</button>
-              {salvoId && <Link className="btn btn-teal" href={`/teleprompter?id=${salvoId}`}>Abrir no teleprompter</Link>}
+          <ol className="etapas" aria-label="Etapas da geração">
+            {STEPS.map((s) => (
+              <li key={s.id} className={`etapa ${status[s.id]}`} style={{ flexGrow: s.peso }}>
+                <span className="faixa" />
+                <span className="etapa-nome">
+                  {s.nome}
+                  {status[s.id] === "running" ? ", escrevendo" : status[s.id] === "skipped" ? ", pulada" : status[s.id] === "error" ? ", falhou" : ""}
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          {plano && (plano.tese || plano.frase_sintese) && (
+            <dl className="plano">
+              {plano.tese && (<><dt>Tese</dt><dd>{plano.tese}</dd></>)}
+              {plano.frase_sintese && (<><dt>Frase-síntese</dt><dd className="sintese">“{plano.frase_sintese}”</dd></>)}
+              {plano.passagem_principal?.referencia && (
+                <>
+                  <dt>Passagem</dt>
+                  <dd>
+                    {plano.passagem_principal.referencia}{" "}
+                    {plano.passagem_principal.referencia_confirmada === false && <span className="badge alerta">confira a referência</span>}
+                  </dd>
+                </>
+              )}
+              {!!plano.historias_de_apoio?.length && (<><dt>Histórias de apoio</dt><dd>{plano.historias_de_apoio.map((h) => `${h.personagem} (${h.referencia})`).join(", ")}</dd></>)}
+            </dl>
+          )}
+
+          {relatorio && (
+            <details className="relatorio">
+              <summary>O que a revisão corrigiu</summary>
+              <p>{relatorio}</p>
+            </details>
+          )}
+          {aviso && !rodando && <p className="faixa-ok">{aviso}</p>}
+
+          {textoAtual ? (
+            <textarea
+              className="texto-roteiro"
+              value={textoAtual}
+              readOnly={rodando}
+              onChange={(e) => { setTexto(e.target.value); setAlterado(true); setAviso(""); }}
+              aria-label="Roteiro"
+            />
+          ) : (
+            <div className="vazio-estado">
+              {status.plano === "running" ? (
+                <p>Montando o plano da mensagem: passagens, histórias, objeções e a oração.</p>
+              ) : (
+                <>
+                  <p>Preencha o tema e quem o vídeo acolhe, e clique em Gerar roteiro.</p>
+                  <p className="nota">O roteiro vai para a Programação com o status Roteiro gerado e pode ser aberto no teleprompter.</p>
+                </>
+              )}
             </div>
           )}
-        </div>
+          {config.cta_final.trim() && texto && !rodando && <p className="nota">O texto fixo do final (Ajustes) entra ao copiar, baixar e no teleprompter.</p>}
 
-        <div className="etapas" aria-label="Progresso">
-          {STEPS.map((s, i) => (
-            <div key={s.id} className={`etapa ${status[s.id]}`} style={{ flexGrow: s.peso }}>
-              <div className="faixa" />
-              <span>{i + 1}. {s.nome}{status[s.id] === "running" ? " · escrevendo" : status[s.id] === "skipped" ? " · pulada" : status[s.id] === "error" ? " · falhou" : ""}</span>
-            </div>
-          ))}
-        </div>
-
-        {plano && (plano.tese || plano.frase_sintese) && (
-          <dl className="plano">
-            {plano.tese && (<><dt>Tese</dt><dd>{plano.tese}</dd></>)}
-            {plano.frase_sintese && (<><dt>Frase-síntese</dt><dd className="sintese">“{plano.frase_sintese}”</dd></>)}
-            {plano.passagem_principal?.referencia && (
-              <>
-                <dt>Passagem</dt>
-                <dd>
-                  {plano.passagem_principal.referencia}{" "}
-                  {plano.passagem_principal.referencia_confirmada === false && <span className="badge alerta">confira a referência</span>}
-                </dd>
-              </>
-            )}
-            {!!plano.historias_de_apoio?.length && (<><dt>Histórias de apoio</dt><dd>{plano.historias_de_apoio.map((h) => `${h.personagem} (${h.referencia})`).join(", ")}</dd></>)}
-          </dl>
-        )}
-
-        {relatorio && (
-          <details style={{ marginBottom: 16, fontSize: 14 }}>
-            <summary style={{ cursor: "pointer", color: "var(--suave)", fontWeight: 600 }}>O que a revisão corrigiu</summary>
-            <p style={{ whiteSpace: "pre-wrap" }}>{relatorio}</p>
-          </details>
-        )}
-        {aviso && !rodando && <p className="ok-msg" style={{ margin: "0 0 14px" }}>{aviso}</p>}
-
-        {textoAtual ? (
-          <textarea
-            className="texto-roteiro"
-            value={textoAtual}
-            readOnly={rodando}
-            onChange={(e) => { setTexto(e.target.value); setAlterado(true); setAviso(""); }}
-            aria-label="Roteiro"
-          />
-        ) : (
-          <div className="vazio-estado">
-            {status.plano === "running" ? (
-              <p>Montando o plano da mensagem: passagens, histórias, objeções e a oração.</p>
-            ) : (
-              <>
-                <p>Preencha o tema e quem o vídeo acolhe, depois clique em Gerar roteiro.</p>
-                <p className="nota">Leva de 3 a 6 minutos. O roteiro fica salvo no Histórico e pode ser aberto no Teleprompter.</p>
-              </>
-            )}
-          </div>
-        )}
-        {config.cta_final.trim() && texto && !rodando && <p className="nota">O texto fixo do final (Ajustes) entra ao copiar, baixar e no teleprompter.</p>}
-      </section>
+          {(pub.titulo || pub.descricao) && !rodando && (
+            <section className="publicacao">
+              <div className="folha-topo">
+                <div>
+                  <h3>Publicação no YouTube</h3>
+                  <p className="nota">Pronto para colar no YouTube Studio</p>
+                </div>
+                {salvoId && <Link className="btn" href={`/programacao?abrir=${salvoId}`}>Ver na Programação</Link>}
+              </div>
+              <CampoCopiavel rotulo="Título" valor={pub.titulo} onChange={(v) => { setPub({ ...pub, titulo: v }); setAlterado(true); }} />
+              <CampoCopiavel rotulo="Descrição do vídeo" valor={pub.descricao} linhas={8} onChange={(v) => { setPub({ ...pub, descricao: v }); setAlterado(true); }} />
+              <CampoCopiavel
+                rotulo={`Palavras-chave, ${pub.palavras_chave.length} de ${LIMITE_PALAVRAS_CHAVE} caracteres`}
+                valor={pub.palavras_chave}
+                linhas={3}
+                excedeu={pub.palavras_chave.length > LIMITE_PALAVRAS_CHAVE}
+                onChange={(v) => { setPub({ ...pub, palavras_chave: v }); setAlterado(true); }}
+              />
+              {salvoId && alterado && <button className="btn btn-escuro" onClick={salvarEdicao}>Salvar alterações</button>}
+            </section>
+          )}
+        </article>
+      </div>
     </>
   );
 }

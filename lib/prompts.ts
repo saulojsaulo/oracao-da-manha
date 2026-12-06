@@ -108,8 +108,8 @@ Ritmo de fala:
 export function checklist(v: Vars): string {
   return `ESTRUTURA
 1. Ordem: saudação, espelho da dor, tese, testemunho, retenção + CTA de canal (antes de "Então vamos começar com a palavra de hoje"), recomeço, passagem principal, aplicação, histórias de apoio, fechamento, oração, apelo.
-2. Total entre 4.800 e 5.200 palavras. Se passar de 5.400, corte repetições (principalmente explicações repetidas da mesma passagem) até ficar no alvo. Oração com pelo menos 800 palavras.
-3. A primeira leitura bíblica formal acontece entre as palavras 1.300 e 2.200.
+2. Total entre 4.100 e 4.450 palavras. Se passar de 4.600, corte repetições (principalmente explicações repetidas da mesma passagem) até ficar no alvo. Oração com pelo menos 680 palavras.
+3. A primeira leitura bíblica formal acontece entre as palavras 1.100 e 1.900.
 3b. Há de 4 a 6 leituras com a fórmula, de pelo menos 4 livros diferentes. Nenhum texto bíblico é explicado por mais de 4 parágrafos seguidos, e a passagem principal não volta a ser explicada depois do seu bloco (só frases curtas de ligação). Se houver repetição, corte e substitua pela história ou leitura seguinte.
 4. O loop aberto foi aberto e fechado. A história de abertura, se houver, foi retomada.
 5. A frase-síntese aparece pelo menos 3 vezes: na explicação, no fechamento e na oração.
@@ -206,17 +206,17 @@ Responda APENAS com JSON válido, sem comentários e sem cercas de código, nest
       return `PLANO:
 ${plano}
 
-Escreva a ABERTURA do vídeo, como fala corrida, sem títulos, em cerca de 1.000 palavras (no máximo 1.100). Siga esta ordem:
+Escreva a ABERTURA do vídeo, como fala corrida, sem títulos, em cerca de 850 palavras (no máximo 940). Siga esta ordem:
 
-1. SAUDAÇÃO (60–90 palavras). Varie a fórmula, mantendo: cumprimento com "irmãos", bênção sobre a casa, a família e o coração, um "Amém?", "Eu sou o ${v.nome}" (só o nome, sem título) e o anúncio de que há uma palavra específica para quem está ouvindo.
-2. ESPELHO DA DOR (200–300 palavras). Descreva em segunda pessoa as situações de "espelho_da_dor", com sentimentos nomeados (perdido, cansado, frustrado, sem saber o que fazer). Termine dizendo que muitas pessoas passam por isso e que Deus colocou algo no seu coração hoje.
-3. TESE E MINI-HISTÓRIA (300–400 palavras). Apresente "abertura" (${va.aberturaTipo === "versiculo" ? "um versículo" : "uma história bíblica curta"}), tire dela a tese e prometa que, ao final da mensagem e da oração, a pessoa sairá diferente: com paz, direção ou esperança.
+1. SAUDAÇÃO (50–80 palavras). Varie a fórmula, mantendo: cumprimento com "irmãos", bênção sobre a casa, a família e o coração, um "Amém?", "Eu sou o ${v.nome}" (só o nome, sem título) e o anúncio de que há uma palavra específica para quem está ouvindo.
+2. ESPELHO DA DOR (170–250 palavras). Descreva em segunda pessoa as situações de "espelho_da_dor", com sentimentos nomeados (perdido, cansado, frustrado, sem saber o que fazer). Termine dizendo que muitas pessoas passam por isso e que Deus colocou algo no seu coração hoje.
+3. TESE E MINI-HISTÓRIA (250–340 palavras). Apresente "abertura" (${va.aberturaTipo === "versiculo" ? "um versículo" : "uma história bíblica curta"}), tire dela a tese e prometa que, ao final da mensagem e da oração, a pessoa sairá diferente: com paz, direção ou esperança.
 ${
   va.testemunhoPosicao === "antes_do_cta"
-    ? `4. TESTEMUNHO (300–450 palavras). Conte o testemunho do plano em primeira pessoa, com cena, sentimento, luta e virada. Use apenas os fatos fornecidos. Ligue ao tema: "e é isso que eu quero te mostrar hoje".
-5. RETENÇÃO E CTA DE CANAL (80–150 palavras).`
-    : `4. RETENÇÃO E CTA DE CANAL (80–150 palavras), mas SEM terminar com "Então vamos começar"; em vez disso diga "Mas antes, deixa eu te contar uma coisa que aconteceu comigo".
-5. TESTEMUNHO (300–450 palavras). Conte o testemunho do plano em primeira pessoa, com cena, sentimento, luta e virada. Use apenas os fatos fornecidos. Ligue ao tema e termine com "Então vamos começar com a palavra de hoje."`
+    ? `4. TESTEMUNHO (250–380 palavras). Conte o testemunho do plano em primeira pessoa, com cena, sentimento, luta e virada. Use apenas os fatos fornecidos. Ligue ao tema: "e é isso que eu quero te mostrar hoje".
+5. RETENÇÃO E CTA DE CANAL (70–130 palavras).`
+    : `4. RETENÇÃO E CTA DE CANAL (70–130 palavras), mas SEM terminar com "Então vamos começar"; em vez disso diga "Mas antes, deixa eu te contar uma coisa que aconteceu comigo".
+5. TESTEMUNHO (250–380 palavras). Conte o testemunho do plano em primeira pessoa, com cena, sentimento, luta e virada. Use apenas os fatos fornecidos. Ligue ao tema e termine com "Então vamos começar com a palavra de hoje."`
 }
    Conteúdo da retenção e CTA de canal: "Fica comigo até o final, porque eu quero orar pela sua vida e pela sua causa." Peça para se inscrever, ativar o sininho e escolher a opção "todas" para não perder a ${v.programa}, todos os dias às ${v.horario}. Agradeça a quem tem compartilhado ("essa corrente de fé tá crescendo todo dia"). Lembre que o canal não fala de religião, só da Palavra.${va.testemunhoPosicao === "antes_do_cta" ? ' Termine com "Então vamos começar com a palavra de hoje."' : ""}
 
@@ -229,11 +229,11 @@ ${plano}
 TEXTO JÁ ESCRITO (não repita):
 ${textoAnterior}
 
-Continue o roteiro exatamente de onde parou, sem repetir saudação, em cerca de 1.300 palavras (no máximo 1.450). Escreva:
+Continue o roteiro exatamente de onde parou, sem repetir saudação, em cerca de 1.100 palavras (no máximo 1.230). Escreva:
 
-RECOMEÇO (150–350 palavras). Reabra o problema como se a pregação começasse agora: "Irmãos, sabe uma coisa que eu tenho reparado?" ou "Como eu estava falando…". Use a "ilustracao_domestica" como uma cena do cotidiano com personagens genéricos, mostrando o erro ou a dor na prática.
+RECOMEÇO (130–300 palavras). Reabra o problema como se a pregação começasse agora: "Irmãos, sabe uma coisa que eu tenho reparado?" ou "Como eu estava falando…". Use a "ilustracao_domestica" como uma cena do cotidiano com personagens genéricos, mostrando o erro ou a dor na prática.
 
-PASSAGEM PRINCIPAL (500–600 palavras, não mais que isso).
+PASSAGEM PRINCIPAL (430–510 palavras, não mais que isso).
 a) Conte o contexto como uma história ("deixa eu te contar o que tava acontecendo na época"), com detalhes vivos, diálogos e o monólogo interior do personagem em linguagem de hoje.
 b) Interrompa no momento certo para ler, com a fórmula: "Olha só o que a Bíblia diz em [Livro], capítulo [X], o versículo [Y]. Diz assim, ó." e leia "texto_para_leitura".
 c) Reaja: "Olha que coisa linda, irmãos." Releia parafraseando frase por frase.
@@ -241,7 +241,7 @@ d) Explique os 3 pontos de "explicacao" em linguagem simples.
 e) Anuncie a frase-síntese: "E aqui fica uma lição pra mim e pra você também. [frase_sintese]. Guarda isso."
 Depois disso, a passagem principal está ENCERRADA: não volte a explicá-la neste trecho nem nos seguintes.
 
-APLICAÇÃO E OBJEÇÃO (300–450 palavras). Traga a lição para a vida do ouvinte. Dê voz à primeira objeção ("Talvez você esteja pensando: ah, ${pn}, mas…"), responda com empatia ("eu entendo", "eu já passei por isso") e lendo o "versiculo_da_objecao" com a fórmula de leitura (é um texto novo, de outro livro). Use as "perguntas_devolvidas" em sequência e termine com "Para pra pensar." ou "Amém?".
+APLICAÇÃO E OBJEÇÃO (250–380 palavras). Traga a lição para a vida do ouvinte. Dê voz à primeira objeção ("Talvez você esteja pensando: ah, ${pn}, mas…"), responda com empatia ("eu entendo", "eu já passei por isso") e lendo o "versiculo_da_objecao" com a fórmula de leitura (é um texto novo, de outro livro). Use as "perguntas_devolvidas" em sequência e termine com "Para pra pensar." ou "Amém?".
 
 Se o loop aberto começa neste trecho, interrompa a história no auge com "daqui a pouco eu vou te contar o que aconteceu". Entregue só a fala.`;
 
@@ -252,14 +252,14 @@ ${plano}
 TEXTO JÁ ESCRITO (não repita):
 ${textoAnterior}
 
-Continue de onde parou, em cerca de 1.300 palavras (no máximo 1.450). A passagem principal já foi explicada: aqui ela só pode aparecer numa frase curta de ligação. Escreva:
+Continue de onde parou, em cerca de 1.100 palavras (no máximo 1.230). A passagem principal já foi explicada: aqui ela só pode aparecer numa frase curta de ligação. Escreva:
 
-DESENVOLVIMENTO (850–950 palavras). "Bora continuar aqui, irmãos, porque eu creio que Deus ainda quer falar com você." Mude de cena com clareza ("Agora deixa eu te levar pra outra história").
-HISTÓRIA DE APOIO 1 (cerca de 400 palavras): conte de forma dramatizada, leia o "texto_para_leitura" dela com a fórmula de leitura, reaja, e tire a lição ligada à tese.
+DESENVOLVIMENTO (720–810 palavras). "Bora continuar aqui, irmãos, porque eu creio que Deus ainda quer falar com você." Mude de cena com clareza ("Agora deixa eu te levar pra outra história").
+HISTÓRIA DE APOIO 1 (cerca de 340 palavras): conte de forma dramatizada, leia o "texto_para_leitura" dela com a fórmula de leitura, reaja, e tire a lição ligada à tese.
 HISTÓRIA DE APOIO 2 (cerca de 400 palavras): a mesma coisa, com a leitura dela.
 Entre as duas histórias, inclua a segunda objeção. No meio deste trecho, peça uma interação ligada ao conteúdo ("Se você tá entendendo até aqui, deixa aí um comentário. E já vai deixando o seu pedido de oração, porque a gente vai orar daqui a pouco."). Feche o loop aberto. Se a mensagem começou com uma história, retome-a aqui.
 
-FECHAMENTO (380–450 palavras). Leia o "versiculo_de_fechamento" (outro texto novo) com a fórmula e mostre um detalhe dele ("repara nisso aqui, irmãos…"). Repita a frase-síntese. Inclua um momento de vulnerabilidade ("eu não tenho todas as respostas, mas uma coisa eu já aprendi…"). Proponha a "tarefa_pratica" com "eu quero te propor uma coisa bem simples pra você fazer hoje". Pergunte "Deu para você entender a mensagem de hoje?". Peça o "pedido_de_comentario" e que, no final da oração, a pessoa compartilhe no WhatsApp com quem ama, "porque essas pessoas vão se sentir especiais, vão se sentir lembradas". Termine com "Fecha os olhos aí e vamos orar."
+FECHAMENTO (320–380 palavras). Leia o "versiculo_de_fechamento" (outro texto novo) com a fórmula e mostre um detalhe dele ("repara nisso aqui, irmãos…"). Repita a frase-síntese. Inclua um momento de vulnerabilidade ("eu não tenho todas as respostas, mas uma coisa eu já aprendi…"). Proponha a "tarefa_pratica" com "eu quero te propor uma coisa bem simples pra você fazer hoje". Pergunte "Deu para você entender a mensagem de hoje?". Peça o "pedido_de_comentario" e que, no final da oração, a pessoa compartilhe no WhatsApp com quem ama, "porque essas pessoas vão se sentir especiais, vão se sentir lembradas". Termine com "Fecha os olhos aí e vamos orar."
 
 Entregue só a fala.`;
 
@@ -270,7 +270,7 @@ ${plano}
 FINAL DO TEXTO JÁ ESCRITO:
 ${textoAnterior.slice(-2500)}
 
-Escreva a ORAÇÃO, falada por ${v.nome} em voz alta, dirigida a Deus, em cerca de 900 palavras. Ordem obrigatória:
+Escreva a ORAÇÃO, falada por ${v.nome} em voz alta, dirigida a Deus, em cerca de 760 palavras. Ordem obrigatória:
 1. Abra com "Senhor, meu Deus, meu Pai, a gente quer te agradecer…" (vida, ar que respiramos, livramentos, a tua Palavra). Inclua a "gratidao_ligada_ao_tema".
 2. Confissão coletiva: "Perdoa a gente, Senhor, por todas as vezes que…" com a "confissao_ligada_ao_tema" em 3 a 5 exemplos concretos.
 3. "Senhor, eu te apresento a vida desse teu filho, dessa tua filha que tá orando aqui comigo agora." Peça a "virtude_pedida" e mencione a frase-síntese.
@@ -285,7 +285,7 @@ Tom: intenso e crescente, frases curtas, repetição de "Senhor", "meu Pai", "ó
       return `PLANO:
 ${plano}
 
-Escreva o APELO DE SALVAÇÃO e a despedida, em cerca de 420 palavras:
+Escreva o APELO DE SALVAÇÃO e a despedida, em cerca de 360 palavras:
 1. Transição: "Ó, meu querido, minha querida, você que chegou até aqui, olha, não foi por acaso." Use o "gancho" do plano.${v.variante.urgencia ? " Diga com carinho que ninguém sabe quanto tempo de vida tem." : ""} Se houver "base_biblica", cite-a.
 2. Instrução: "Eu vou falar umas palavras e você repete aí onde você tá. De coração. Não é pra mim, é pra Deus. Fala assim, ó:"
 3. Oração de entrega em 8 a 12 frases curtas, nesta ordem: reconheço que sou pecador; me arrependo; creio que Jesus morreu na cruz em meu lugar e sofreu o castigo que eu merecia; creio que ressuscitou; te recebo como meu único Senhor e Salvador; perdoa meus pecados e escreve meu nome no livro da vida; me dá o teu Espírito Santo; eu te entrego minha vida, meu futuro e minhas preocupações. "Em nome de Jesus, amém."
